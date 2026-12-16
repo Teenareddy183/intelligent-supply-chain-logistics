@@ -9,8 +9,6 @@ on:
     branches:
       - main
 
-  workflow_dispatch:
-
 permissions:
   contents: read
 
@@ -22,12 +20,10 @@ jobs:
   deploy-and-run:
 
     if: >
-      github.event_name == 'workflow_dispatch' ||
-      (
-        github.event.workflow_run.conclusion == 'success' &&
-        github.event.workflow_run.event == 'push' &&
-        github.event.workflow_run.head_branch == 'main'
-      )
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
 
     runs-on: ubuntu-latest
 
@@ -40,12 +36,27 @@ jobs:
 
     steps:
 
+      - name: Checkout validated source code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
       - name: Setup Databricks CLI
         uses: databricks/setup-cli@main
 
       - name: Verify Databricks connection
         run: |
           databricks jobs get "$DATABRICKS_JOB_ID"
+
+      - name: Deploy Databricks notebooks
+        run: |
+          python 11_devops/deploy_notebooks.py
 
       - name: Trigger Logistics ETL Job
         run: |
@@ -54,4 +65,5 @@ jobs:
 
       - name: Confirm successful execution
         run: |
+          echo "Notebook deployment successful."
           echo "Logistics ETL workflow completed successfully."
