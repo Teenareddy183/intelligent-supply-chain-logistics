@@ -4,13 +4,10 @@ on:
   push:
     branches:
       - main
-      - develop
-      - 'feature/**'
 
   pull_request:
     branches:
       - main
-      - develop
 
   workflow_dispatch:
 
@@ -67,14 +64,18 @@ jobs:
           print("Project structure validation passed")
           PY
 
-      - name: Check Python code quality
+      - name: Validate Databricks notebook code
         run: |
-          ruff check . --select E9,F63,F7,F82
+          ruff check 03_databricks 06_data_quality_governance \
+            --select E9,F63,F7,F82 \
+            --config 'builtins = ["spark", "dbutils", "display"]'
+
+      - name: Validate remaining Python code
+        run: |
+          ruff check . \
+            --select E9,F63,F7,F82 \
+            --extend-exclude "03_databricks,06_data_quality_governance"
 
       - name: Run automated tests
         run: |
-          if find 12_tests -name 'test_*.py' | grep -q .; then
-            python -m pytest 12_tests -v
-          else
-            echo "No test files available yet."
-          fi
+          python -m pytest 12_tests -v
