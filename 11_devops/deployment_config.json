@@ -1,0 +1,45 @@
+{
+  "workspace_path": "/Workspace/Intelligent_Supply_Chain",
+  "notebooks": [
+    {
+      "source": "03_databricks/05_incremental_processing/03_incremental_ingestion.py",
+      "target": "03_incremental_ingestion"
+    },
+    {
+      "source": "06_data_quality_governance/04_Bronze_Data_Profiling.py",
+      "target": "04_Bronze_Data_Profiling"
+    },
+    {
+      "source": "03_databricks/03_silver/05_Silver_Master_Data.py",
+      "target": "05_Silver_Master_Data"
+    },
+    {
+      "source": "03_databricks/03_silver/06_Silver_Transactional_Data.py",
+      "target": "06_Silver_Transactional_Data"
+    },
+    {
+      "source": "03_databricks/03_silver/07_Silver_Inventory_Data.py",
+      "target": "07_Silver_Inventory_Data"
+    },
+    {
+      "source": "03_databricks/04_gold/08_Gold_Shipment_Analytics.py",
+      "target": "08_Gold_Shipment_Analytics"
+    },
+    {
+      "source": "03_databricks/04_gold/09_Gold_Inventory_Analytics.py",
+      "target": "09_Gold_Inventory_Analytics"
+    },
+    {
+      "source": "03_databricks/04_gold/10_Gold_Supplier_Transport_Analytics.py",
+      "target": "10_Gold_Supplier_Transport_Analytics"
+    },
+    {
+      "source": "03_databricks/04_gold/11_Gold_Order_Analytics.py",
+      "target": "11_Gold_Order_Analytics"
+    },
+    {
+      "source": "06_data_quality_governance/13_Pipeline_Validation.py",
+      "target": "13_Pipeline_Validation"
+    }
+  ]
+}
