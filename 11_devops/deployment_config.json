@@ -34,8 +34,8 @@
       "target": "10_Gold_Supplier_Transport_Analytics"
     },
     {
-      "source": "03_databricks/04_gold/11_Gold_Order_Analytics.py",
-      "target": "11_Gold_Order_Analytics"
+      "source": "03_databricks/04_gold/11__Gold_Order_Analytics.py",
+      "target": "11__Gold_Order_Analytics"
     },
     {
       "source": "06_data_quality_governance/13_Pipeline_Validation.py",
