@@ -1,1 +1,57 @@
+name: Logistics Continuous Deployment
 
+on:
+  workflow_run:
+    workflows:
+      - Logistics Continuous Integration
+    types:
+      - completed
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: logistics-databricks-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy-and-run:
+
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_branch == 'main'
+      )
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 60
+
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+      DATABRICKS_JOB_ID: ${{ secrets.DATABRICKS_JOB_ID }}
+
+    steps:
+
+      - name: Setup Databricks CLI
+        uses: databricks/setup-cli@main
+
+      - name: Verify Databricks connection
+        run: |
+          databricks jobs get "$DATABRICKS_JOB_ID"
+
+      - name: Trigger Logistics ETL Job
+        run: |
+          databricks jobs run-now "$DATABRICKS_JOB_ID" \
+            --timeout 45m
+
+      - name: Confirm successful execution
+        run: |
+          echo "Logistics ETL workflow completed successfully."
