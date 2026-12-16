@@ -66,7 +66,7 @@ jobs:
 
       - name: Validate Databricks notebook code
         run: |
-          ruff check 03_databricks 06_data_quality_governance \
+          ruff check 03_databricks 06_data_quality_governance 04_snowflake/14_Snowflake_Integration.py \
             --select E9,F63,F7,F82 \
             --config 'builtins = ["spark", "dbutils", "display"]'
 
@@ -74,7 +74,7 @@ jobs:
         run: |
           ruff check . \
             --select E9,F63,F7,F82 \
-            --extend-exclude "03_databricks,06_data_quality_governance"
+            --extend-exclude "03_databricks,06_data_quality_governance,04_snowflake/14_Snowflake_Integration.py"
 
       - name: Run automated tests
         run: |
