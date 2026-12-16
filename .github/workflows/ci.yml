@@ -1,1 +1,80 @@
+name: Logistics Continuous Integration
 
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - 'feature/**'
+
+  pull_request:
+    branches:
+      - main
+      - develop
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  continuous-integration:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install testing dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest ruff
+
+      - name: Validate Python syntax
+        run: |
+          python -m compileall -q .
+
+      - name: Check project folder structure
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          folders = [
+              "01_documentation",
+              "02_data",
+              "03_databricks",
+              "04_snowflake",
+              "05_microsoft_fabric",
+              "06_data_quality_governance",
+              "07_machine_learning",
+              "08_rag_assistant",
+              "09_langgraph_agent",
+              "10_application",
+              "11_devops",
+              "12_tests",
+              "13_project_evidence"
+          ]
+
+          for folder in folders:
+              assert Path(folder).is_dir(), f"Missing: {folder}"
+              print(f"Verified: {folder}")
+
+          print("Project structure validation passed")
+          PY
+
+      - name: Check Python code quality
+        run: |
+          ruff check . --select E9,F63,F7,F82
+
+      - name: Run automated tests
+        run: |
+          if find 12_tests -name 'test_*.py' | grep -q .; then
+            python -m pytest 12_tests -v
+          else
+            echo "No test files available yet."
+          fi
