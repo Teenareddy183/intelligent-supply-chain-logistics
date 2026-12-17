@@ -1,0 +1,82 @@
+name: Logistics Rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit_sha:
+        description: 'Previously successful GitHub commit SHA'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: logistics-databricks-deployment
+  cancel-in-progress: false
+
+jobs:
+  rollback:
+
+    if: github.ref == 'refs/heads/main'
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 60
+
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+      DATABRICKS_JOB_ID: ${{ secrets.DATABRICKS_JOB_ID }}
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Validate rollback commit
+        env:
+          ROLLBACK_SHA: ${{ inputs.commit_sha }}
+        run: |
+          if [[ ! "$ROLLBACK_SHA" =~ ^[0-9a-fA-F]{40}$ ]]; then
+            echo "Enter a valid full commit SHA."
+            exit 1
+          fi
+
+          git merge-base --is-ancestor \
+            "$ROLLBACK_SHA" origin/main
+
+          git checkout --detach "$ROLLBACK_SHA"
+
+          echo "Selected rollback version:"
+          git log -1 --oneline
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Setup Databricks CLI
+        uses: databricks/setup-cli@main
+
+      - name: Verify Databricks connection
+        run: |
+          databricks jobs get "$DATABRICKS_JOB_ID"
+
+      - name: Restore previous notebooks
+        run: |
+          python 11_devops/deploy_notebooks.py
+
+      - name: Execute restored ETL pipeline
+        run: |
+          databricks jobs run-now "$DATABRICKS_JOB_ID" \
+            --timeout 45m
+
+      - name: Confirm rollback execution
+        run: |
+          echo "Previous notebooks redeployed successfully."
+          echo "Restored ETL pipeline executed successfully."
