@@ -1,0 +1,16 @@
+bundle:
+  name: intelligent-supply-chain-logistics
+
+include:
+  - resources/*.yml
+
+workspace:
+  host: https://dbc-2e4987e2-9a32.cloud.databricks.com
+
+targets:
+  dev:
+    default: true
+    mode: development
+
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
