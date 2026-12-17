@@ -1,0 +1,73 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Testing and linting
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Python packaging and build artifacts
+build/
+dist/
+*.egg-info/
+*.whl
+
+# Databricks local files
+.databricks/
+.databrickscfg
+.databricks.env
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+credentials.json
+service_account.json
+secrets.json
+secrets.toml
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+
+# Machine learning artifacts
+mlruns/
+mlartifacts/
+*.pkl
+*.joblib
+*.onnx
+*.pt
+*.pth
+*.safetensors
+
+# RAG generated artifacts
+*.faiss
+*.npy
+*.npz
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+*.tmp
+temp/
+tmp/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
