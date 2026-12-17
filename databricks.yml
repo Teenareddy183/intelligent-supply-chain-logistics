@@ -1,6 +1,9 @@
 bundle:
   name: intelligent-supply-chain-logistics
 
+include:
+  - resources/*.yml
+
 workspace:
   host: https://dbc-2e4987e2-9a32.cloud.databricks.com
 
