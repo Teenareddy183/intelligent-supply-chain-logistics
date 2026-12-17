@@ -40,6 +40,14 @@
     {
       "source": "06_data_quality_governance/13_Pipeline_Validation.py",
       "target": "13_Pipeline_Validation"
+    },
+    {
+  "source": "06_data_quality_governance/13_Pipeline_Validation.py",
+  "target": "13_Pipeline_Validation"
+    },
+    {
+  "source": "11_devops/16_Pipeline_Monitoring.py",
+  "target": "16_Pipeline_Monitoring"
     }
   ]
 }
