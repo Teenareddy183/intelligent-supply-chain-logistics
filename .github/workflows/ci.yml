@@ -31,14 +31,6 @@ jobs:
       - name: Install project and testing dependencies
         run: |
           python -m pip install --upgrade pip
-<<<<<<< Updated upstream
-          pip install pytest ruff
-      
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-=======
->>>>>>> Stashed changes
           python -m pip install uv
           python -m pip install -e ".[dev]"
 
@@ -89,7 +81,13 @@ jobs:
           ruff check . \
             --select E9,F63,F7,F82 \
             --extend-exclude "03_databricks,06_data_quality_governance,07_machine_learning,04_snowflake/14_Snowflake_Integration.py"
+            - name: Validate RAG notebooks
+        run: |
+          ruff check 08_rag_assistant --select E9,F63,F7,F82 --exclude "08_RAG_Evaluation.py" --config 'builtins = ["spark", "dbutils", "display"]'
 
+      - name: Validate RAG evaluation notebook
+        run: |
+          ruff check 08_rag_assistant/08_RAG_Evaluation.py --select E9,F63,F7,F82 --config 'builtins = ["spark", "dbutils", "display", "EMBEDDING_MODEL", "LLM_MODEL", "faiss_index", "SIMILARITY_THRESHOLD", "logistics_rag"]'
       - name: Run automated tests
         run: |
           python -m pytest 12_tests -v
