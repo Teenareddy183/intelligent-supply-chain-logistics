@@ -1,0 +1,4 @@
+command: ["streamlit", "run", "app.py"]
+env:
+  - name: RAG_ENDPOINT
+    value: "logistics-rag-endpoint"

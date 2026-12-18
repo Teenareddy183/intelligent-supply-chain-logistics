@@ -1,86 +1,133 @@
-
 {
-  "workspace_path": "/Workspace/Intelligent_Supply_Chain",
-  "notebooks": [
-    {
-      "source": "03_databricks/05_incremental_processing/03_incremental_ingestion.py",
-      "target": "03_incremental_ingestion"
-    },
-    {
-      "source": "06_data_quality_governance/04_Bronze_Data_Profiling.py",
-      "target": "04_Bronze_Data_Profiling"
-    },
-    {
-      "source": "03_databricks/03_silver/05_Silver_Master_Data.py",
-      "target": "05_Silver_Master_Data"
-    },
-    {
-      "source": "03_databricks/03_silver/06_Silver_Transactional_Data.py",
-      "target": "06_Silver_Transactional_Data"
-    },
-    {
-      "source": "03_databricks/03_silver/07_Silver_Inventory_Data.py",
-      "target": "07_Silver_Inventory_Data"
-    },
-    {
-      "source": "03_databricks/04_gold/08_Gold_Shipment_Analytics.py",
-      "target": "08_Gold_Shipment_Analytics"
-    },
-    {
-      "source": "03_databricks/04_gold/09_Gold_Inventory_Analytics.py",
-      "target": "09_Gold_Inventory_Analytics"
-    },
-    {
-      "source": "03_databricks/04_gold/10_Gold_Supplier_Transport_Analytics.py",
-      "target": "10_Gold_Supplier_Transport_Analytics"
-    },
-    {
-      "source": "03_databricks/04_gold/11__Gold_Order_Analytics.py",
-      "target": "11__Gold_Order_Analytics"
-    },
-    {
-      "source": "06_data_quality_governance/13_Pipeline_Validation.py",
-      "target": "13_Pipeline_Validation"
-    },
-    {
-      "source": "11_devops/16_Pipeline_Monitoring.py",
-      "target": "16_Pipeline_Monitoring"
-    },
-    {
-      "source": "07_machine_learning/01_ML_Data_Exploration.py",
-      "target": "Machine_Learning/01_ML_Data_Exploration"
-    },
-    {
-      "source": "07_machine_learning/02_ML_Dataset_Preparation.py",
-      "target": "Machine_Learning/02_ML_Dataset_Preparation"
-    },
-    {
-      "source": "07_machine_learning/03_Exploratory_Data_Analysis.py",
-      "target": "Machine_Learning/03_Exploratory_Data_Analysis"
-    },
-    {
-      "source": "07_machine_learning/04_Feature_Engineering.py",
-      "target": "Machine_Learning/04_Feature_Engineering"
-    },
-    {
-      "source": "07_machine_learning/05_Feature_Selection_and_Data_Splittin.py",
-      "target": "Machine_Learning/05_Feature_Selection_and_Data_Splittin"
-    },
-    {
-      "source": "07_machine_learning/06_Model_Training.py",
-      "target": "Machine_Learning/06_Model_Training"
-    },
-    {
-      "source": "07_machine_learning/07_Final_Model_Evaluation.py",
-      "target": "Machine_Learning/07_Final_Model_Evaluation"
-    },
-    {
-      "source": "07_machine_learning/08_MLflow_Tracking_and_Registration.py",
-      "target": "Machine_Learning/08_MLflow_Tracking_and_Registration"
-    },
-    {
-      "source": "07_machine_learning/09_Shipment_Risk_Evaluation.py",
-      "target": "Machine_Learning/09_Shipment_Risk_Evaluation"
-    }
-  ]
+    "workspace_path": "/Workspace/Intelligent_Supply_Chain",
+    "notebooks": [
+        {
+            "source": "03_databricks/05_incremental_processing/03_incremental_ingestion.py",
+            "target": "03_incremental_ingestion"
+        },
+        {
+            "source": "06_data_quality_governance/04_Bronze_Data_Profiling.py",
+            "target": "04_Bronze_Data_Profiling"
+        },
+        {
+            "source": "03_databricks/03_silver/05_Silver_Master_Data.py",
+            "target": "05_Silver_Master_Data"
+        },
+        {
+            "source": "03_databricks/03_silver/06_Silver_Transactional_Data.py",
+            "target": "06_Silver_Transactional_Data"
+        },
+        {
+            "source": "03_databricks/03_silver/07_Silver_Inventory_Data.py",
+            "target": "07_Silver_Inventory_Data"
+        },
+        {
+            "source": "03_databricks/04_gold/08_Gold_Shipment_Analytics.py",
+            "target": "08_Gold_Shipment_Analytics"
+        },
+        {
+            "source": "03_databricks/04_gold/09_Gold_Inventory_Analytics.py",
+            "target": "09_Gold_Inventory_Analytics"
+        },
+        {
+            "source": "03_databricks/04_gold/10_Gold_Supplier_Transport_Analytics.py",
+            "target": "10_Gold_Supplier_Transport_Analytics"
+        },
+        {
+            "source": "03_databricks/04_gold/11__Gold_Order_Analytics.py",
+            "target": "11__Gold_Order_Analytics"
+        },
+        {
+            "source": "06_data_quality_governance/13_Pipeline_Validation.py",
+            "target": "13_Pipeline_Validation"
+        },
+        {
+            "source": "11_devops/16_Pipeline_Monitoring.py",
+            "target": "16_Pipeline_Monitoring"
+        },
+        {
+            "source": "07_machine_learning/01_ML_Data_Exploration.py",
+            "target": "Machine_Learning/01_ML_Data_Exploration"
+        },
+        {
+            "source": "07_machine_learning/02_ML_Dataset_Preparation.py",
+            "target": "Machine_Learning/02_ML_Dataset_Preparation"
+        },
+        {
+            "source": "07_machine_learning/03_Exploratory_Data_Analysis.py",
+            "target": "Machine_Learning/03_Exploratory_Data_Analysis"
+        },
+        {
+            "source": "07_machine_learning/04_Feature_Engineering.py",
+            "target": "Machine_Learning/04_Feature_Engineering"
+        },
+        {
+            "source": "07_machine_learning/05_Feature_Selection_and_Data_Splittin.py",
+            "target": "Machine_Learning/05_Feature_Selection_and_Data_Splittin"
+        },
+        {
+            "source": "07_machine_learning/06_Model_Training.py",
+            "target": "Machine_Learning/06_Model_Training"
+        },
+        {
+            "source": "07_machine_learning/07_Final_Model_Evaluation.py",
+            "target": "Machine_Learning/07_Final_Model_Evaluation"
+        },
+        {
+            "source": "07_machine_learning/08_MLflow_Tracking_and_Registration.py",
+            "target": "Machine_Learning/08_MLflow_Tracking_and_Registration"
+        },
+        {
+            "source": "07_machine_learning/09_Shipment_Risk_Evaluation.py",
+            "target": "Machine_Learning/09_Shipment_Risk_Evaluation"
+        },
+        {
+            "source": "08_rag_assistant/00_RAG_Core.py",
+            "target": "RAG_Logistics_Assistant/00_RAG_Core"
+        },
+        {
+            "source": "08_rag_assistant/01_RAG_Setup_Configuration.py",
+            "target": "RAG_Logistics_Assistant/01_RAG_Setup_Configuration"
+        },
+        {
+            "source": "08_rag_assistant/02_Document_Ingestion.py",
+            "target": "RAG_Logistics_Assistant/02_Document_Ingestion"
+        },
+        {
+            "source": "08_rag_assistant/03_Text_Cleaning_Chunking.py",
+            "target": "RAG_Logistics_Assistant/03_Text_Cleaning_Chunking"
+        },
+        {
+            "source": "08_rag_assistant/04_Embedding_Generation.py",
+            "target": "RAG_Logistics_Assistant/04_Embedding_Generation"
+        },
+        {
+            "source": "08_rag_assistant/05_FAISS_Vector_Database.py",
+            "target": "RAG_Logistics_Assistant/05_FAISS_Vector_Database"
+        },
+        {
+            "source": "08_rag_assistant/06_Semantic_Search.py",
+            "target": "RAG_Logistics_Assistant/06_Semantic_Search"
+        },
+        {
+            "source": "08_rag_assistant/07_RAG_Generation.py",
+            "target": "RAG_Logistics_Assistant/07_RAG_Generation"
+        },
+        {
+            "source": "08_rag_assistant/08_RAG_Evaluation.py",
+            "target": "RAG_Logistics_Assistant/08_RAG_Evaluation"
+        },
+        {
+            "source": "08_rag_assistant/09_MLflow_Model_Registration.py",
+            "target": "RAG_Logistics_Assistant/09_MLflow_Model_Registration"
+        },
+        {
+            "source": "08_rag_assistant/10_Endpoint_Deployment.py",
+            "target": "RAG_Logistics_Assistant/10_Endpoint_Deployment"
+        },
+        {
+            "source": "08_rag_assistant/11_Endpoint_Testing.py",
+            "target": "RAG_Logistics_Assistant/11_Endpoint_Testing"
+        }
+    ]
 }
