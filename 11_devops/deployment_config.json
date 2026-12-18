@@ -128,6 +128,34 @@
         {
             "source": "08_rag_assistant/11_Endpoint_Testing.py",
             "target": "RAG_Logistics_Assistant/11_Endpoint_Testing"
+        },
+        {
+            "source": "09_langgraph_agent/01_Agent_Environment_Setup.py",
+            "target": "LangGraph_Agent/01_Agent_Environment_Setup"
+        },
+        {
+            "source": "09_langgraph_agent/02_SQL_Shipment_Tool.py",
+            "target": "LangGraph_Agent/02_SQL_Shipment_Tool"
+        },
+        {
+            "source": "09_langgraph_agent/03_ML_Prediction_Tool.py",
+            "target": "LangGraph_Agent/03_ML_Prediction_Tool"
+        },
+        {
+            "source": "09_langgraph_agent/04_rag_tool.py",
+            "target": "LangGraph_Agent/04_rag_tool"
+        },
+        {
+            "source": "09_langgraph_agent/05_LangGraph_Agent.py",
+            "target": "LangGraph_Agent/05_LangGraph_Agent"
+        },
+        {
+            "source": "09_langgraph_agent/06_Agent_MLflow_Registration.py",
+            "target": "LangGraph_Agent/06_Agent_MLflow_Registration"
+        },
+        {
+            "source": "09_langgraph_agent/07_Agent_Endpoint_Deployment.py",
+            "target": "LangGraph_Agent/07_Agent_Endpoint_Deployment"
         }
     ]
 }
