@@ -1,3 +1,4 @@
+
 {
   "workspace_path": "/Workspace/Intelligent_Supply_Chain",
   "notebooks": [
@@ -42,12 +43,44 @@
       "target": "13_Pipeline_Validation"
     },
     {
-  "source": "06_data_quality_governance/13_Pipeline_Validation.py",
-  "target": "13_Pipeline_Validation"
+      "source": "11_devops/16_Pipeline_Monitoring.py",
+      "target": "16_Pipeline_Monitoring"
     },
     {
-  "source": "11_devops/16_Pipeline_Monitoring.py",
-  "target": "16_Pipeline_Monitoring"
+      "source": "07_machine_learning/01_ML_Data_Exploration.py",
+      "target": "Machine_Learning/01_ML_Data_Exploration"
+    },
+    {
+      "source": "07_machine_learning/02_ML_Dataset_Preparation.py",
+      "target": "Machine_Learning/02_ML_Dataset_Preparation"
+    },
+    {
+      "source": "07_machine_learning/03_Exploratory_Data_Analysis.py",
+      "target": "Machine_Learning/03_Exploratory_Data_Analysis"
+    },
+    {
+      "source": "07_machine_learning/04_Feature_Engineering.py",
+      "target": "Machine_Learning/04_Feature_Engineering"
+    },
+    {
+      "source": "07_machine_learning/05_Feature_Selection_and_Data_Splittin.py",
+      "target": "Machine_Learning/05_Feature_Selection_and_Data_Splittin"
+    },
+    {
+      "source": "07_machine_learning/06_Model_Training.py",
+      "target": "Machine_Learning/06_Model_Training"
+    },
+    {
+      "source": "07_machine_learning/07_Final_Model_Evaluation.py",
+      "target": "Machine_Learning/07_Final_Model_Evaluation"
+    },
+    {
+      "source": "07_machine_learning/08_MLflow_Tracking_and_Registration.py",
+      "target": "Machine_Learning/08_MLflow_Tracking_and_Registration"
+    },
+    {
+      "source": "07_machine_learning/09_Shipment_Risk_Evaluation.py",
+      "target": "Machine_Learning/09_Shipment_Risk_Evaluation"
     }
   ]
 }
