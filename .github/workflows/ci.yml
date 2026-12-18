@@ -31,6 +31,12 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install pytest ruff
+      
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install uv
+          python -m pip install -e ".[dev]"
 
       - name: Validate Python syntax
         run: |
@@ -79,3 +85,19 @@ jobs:
       - name: Run automated tests
         run: |
           python -m pytest 12_tests -v
+      
+      - name: Build Python wheel
+        run: python -m uv build --wheel
+
+      - name: Verify wheel installation
+        run: |
+          python -m pip install --force-reinstall dist/*.whl
+          python -c "from logistics_core.validation import validate_probability; assert validate_probability(0.85) == 0.85"
+
+      - name: Upload Python wheel artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: logistics-core-wheel
+          path: dist/*.whl
+          retention-days: 14
+          if-no-files-found: error
