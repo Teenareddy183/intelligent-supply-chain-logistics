@@ -77,7 +77,7 @@ jobs:
             --config 'builtins = ["spark", "dbutils", "display"]'
 
       - name: Validate remaining Python code
-        run: ruff check . --select E9,F63,F7,F82 --extend-exclude "03_databricks,06_data_quality_governance,07_machine_learning,04_snowflake/14_Snowflake_Integration.py,08_rag_assistant"
+        run: ruff check . --select E9,F63,F7,F82 --extend-exclude "03_databricks,06_data_quality_governance,07_machine_learning,04_snowflake/14_Snowflake_Integration.py,08_rag_assistant,09_langgraph_agent,10_application"
 
       - name: Validate LangGraph Agent
         run: ruff check 09_langgraph_agent --select E9,F63,F7,F82 --config 'builtins = ["spark", "dbutils", "display"]'
